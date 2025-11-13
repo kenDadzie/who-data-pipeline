@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  who_pipeline:
+    build: .
+    container_name: who_pipeline
+    environment:
+      - WHO_REGION_FILTER=AFR
+      - WHO_MAX_WORKERS=3
+    volumes:
+      - ./data:/app/data
+      - ./db:/app/db
+      - ./logs:/app/logs
+    command: ["python", "pipeline/orchestrator.py"]
